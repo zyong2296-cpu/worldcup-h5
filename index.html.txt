@@ -1,0 +1,798 @@
+!DOCTYPE html
+html lang=zh-CN
+head
+  meta charset=UTF-8 
+  meta name=viewport content=width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no 
+  title2026 世界杯冠军之路预测title
+  style
+     {
+      box-sizing border-box;
+      -webkit-tap-highlight-color transparent;
+    }
+
+    body {
+      margin 0;
+      font-family -apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, Arial, sans-serif;
+      color #fff;
+      background
+        radial-gradient(circle at top, rgba(56, 189, 248, 0.35), transparent 30%),
+        linear-gradient(180deg, #081433 0%, #050914 55%, #02040a 100%);
+      min-height 100vh;
+      overflow-x hidden;
+    }
+
+    .page {
+      width 100%;
+      max-width 480px;
+      margin 0 auto;
+      min-height 100vh;
+      position relative;
+      padding-bottom 40px;
+    }
+
+    .hero {
+      padding 28px 18px 18px;
+      text-align center;
+      position relative;
+      overflow hidden;
+    }
+
+    .herobefore {
+      content ;
+      position absolute;
+      width 260px;
+      height 260px;
+      border-radius 50%;
+      background rgba(255, 255, 255, 0.05);
+      top -120px;
+      left 50%;
+      transform translateX(-50%);
+      filter blur(4px);
+    }
+
+    .badge {
+      position relative;
+      display inline-flex;
+      align-items center;
+      gap 6px;
+      padding 6px 12px;
+      border 1px solid rgba(255,255,255,0.2);
+      border-radius 999px;
+      color #d9f7ff;
+      font-size 12px;
+      background rgba(255,255,255,0.08);
+      backdrop-filter blur(8px);
+    }
+
+    .title {
+      position relative;
+      margin 16px 0 6px;
+      font-size 34px;
+      font-weight 900;
+      letter-spacing 1px;
+      line-height 1.08;
+      text-shadow 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .title span {
+      display block;
+      color #f7d86a;
+      font-size 22px;
+      margin-top 4px;
+    }
+
+    .subtitle {
+      position relative;
+      margin 8px auto 0;
+      font-size 14px;
+      color rgba(255,255,255,0.72);
+    }
+
+    .toolbar {
+      margin 12px 16px 10px;
+      padding 12px;
+      border-radius 18px;
+      background rgba(255,255,255,0.08);
+      border 1px solid rgba(255,255,255,0.12);
+      display flex;
+      align-items center;
+      justify-content space-between;
+      gap 10px;
+      backdrop-filter blur(8px);
+    }
+
+    .count {
+      font-size 13px;
+      color rgba(255,255,255,0.82);
+    }
+
+    .count strong {
+      color #f7d86a;
+      font-size 18px;
+      margin 0 2px;
+    }
+
+    .btn {
+      border none;
+      outline none;
+      cursor pointer;
+      padding 9px 13px;
+      border-radius 999px;
+      color #07111f;
+      font-weight 800;
+      background linear-gradient(135deg, #f8dc74, #ffb23f);
+      box-shadow 0 8px 20px rgba(255,178,63,0.25);
+      font-size 13px;
+      white-space nowrap;
+    }
+
+    .btn.secondary {
+      color #fff;
+      background rgba(255,255,255,0.12);
+      border 1px solid rgba(255,255,255,0.2);
+      box-shadow none;
+    }
+
+    .tip {
+      margin 0 18px 14px;
+      text-align center;
+      font-size 12px;
+      color rgba(255,255,255,0.55);
+    }
+
+    .bracket-wrap {
+      margin 0 10px;
+      overflow-x auto;
+      padding-bottom 8px;
+    }
+
+    .bracket {
+      min-width 760px;
+      display grid;
+      grid-template-columns 1.35fr 1.15fr 1fr 1.15fr 1.35fr;
+      gap 10px;
+      align-items center;
+      padding 8px;
+    }
+
+    .round {
+      display flex;
+      flex-direction column;
+      gap 12px;
+      min-height 520px;
+      justify-content center;
+    }
+
+    .round-title {
+      text-align center;
+      font-size 12px;
+      color rgba(255,255,255,0.6);
+      margin-bottom 6px;
+      font-weight 700;
+      letter-spacing 0.5px;
+    }
+
+    .match {
+      padding 8px;
+      border-radius 14px;
+      background rgba(255,255,255,0.06);
+      border 1px solid rgba(255,255,255,0.1);
+      position relative;
+    }
+
+    .team {
+      height 38px;
+      border-radius 10px;
+      margin 6px 0;
+      padding 0 9px;
+      display flex;
+      align-items center;
+      justify-content space-between;
+      background rgba(255,255,255,0.09);
+      border 1px solid rgba(255,255,255,0.08);
+      color rgba(255,255,255,0.9);
+      font-size 13px;
+      font-weight 700;
+      cursor pointer;
+      transition all 0.18s ease;
+    }
+
+    .team.empty {
+      opacity 0.45;
+      cursor default;
+      font-weight 500;
+    }
+
+    .team.selected {
+      background linear-gradient(135deg, rgba(247,216,106,0.95), rgba(255,157,45,0.95));
+      color #07111f;
+      transform scale(1.02);
+      box-shadow 0 6px 16px rgba(255,178,63,0.24);
+    }
+
+    .teamhovernot(.empty) {
+      transform translateY(-1px);
+    }
+
+    .flag {
+      width 22px;
+      height 22px;
+      border-radius 50%;
+      background rgba(255,255,255,0.16);
+      display inline-flex;
+      align-items center;
+      justify-content center;
+      margin-right 6px;
+      font-size 13px;
+    }
+
+    .team-name {
+      display flex;
+      align-items center;
+      min-width 0;
+    }
+
+    .team-name spanlast-child {
+      white-space nowrap;
+      overflow hidden;
+      text-overflow ellipsis;
+      max-width 90px;
+    }
+
+    .seed {
+      font-size 10px;
+      opacity 0.7;
+    }
+
+    .final-center {
+      min-height 520px;
+      display flex;
+      flex-direction column;
+      justify-content center;
+      gap 14px;
+    }
+
+    .trophy-card {
+      position relative;
+      padding 18px 12px;
+      border-radius 22px;
+      text-align center;
+      background
+        linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04)),
+        radial-gradient(circle at top, rgba(247,216,106,0.25), transparent 55%);
+      border 1px solid rgba(247,216,106,0.35);
+      box-shadow 0 12px 34px rgba(0,0,0,0.28);
+    }
+
+    .trophy {
+      font-size 54px;
+      margin-bottom 8px;
+      filter drop-shadow(0 8px 14px rgba(247,216,106,0.25));
+    }
+
+    .champion-label {
+      font-size 12px;
+      color rgba(255,255,255,0.65);
+      letter-spacing 2px;
+      font-weight 800;
+    }
+
+    .champion-name {
+      min-height 32px;
+      margin-top 8px;
+      color #f7d86a;
+      font-size 24px;
+      font-weight 900;
+    }
+
+    .final-match {
+      padding 10px;
+      border-radius 16px;
+      background rgba(255,255,255,0.08);
+      border 1px solid rgba(255,255,255,0.13);
+    }
+
+    .actions {
+      margin 16px;
+      display grid;
+      grid-template-columns 1fr 1fr;
+      gap 10px;
+    }
+
+    .generate {
+      grid-column span 2;
+      height 48px;
+      font-size 15px;
+    }
+
+    .footer-note {
+      text-align center;
+      font-size 11px;
+      color rgba(255,255,255,0.38);
+      padding 0 20px;
+      line-height 1.6;
+    }
+
+    .modal {
+      display none;
+      position fixed;
+      inset 0;
+      z-index 99;
+      background rgba(0,0,0,0.72);
+      align-items center;
+      justify-content center;
+      padding 18px;
+    }
+
+    .modal.show {
+      display flex;
+    }
+
+    .poster {
+      width 100%;
+      max-width 360px;
+      border-radius 28px;
+      padding 24px 20px 18px;
+      background
+        radial-gradient(circle at top, rgba(247,216,106,0.28), transparent 35%),
+        linear-gradient(180deg, #0f2b60, #070d1e 70%);
+      border 1px solid rgba(255,255,255,0.18);
+      box-shadow 0 24px 80px rgba(0,0,0,0.45);
+      text-align center;
+      position relative;
+    }
+
+    .poster-title {
+      font-size 25px;
+      font-weight 900;
+      line-height 1.15;
+    }
+
+    .poster-title span {
+      display block;
+      color #f7d86a;
+      font-size 18px;
+      margin-top 4px;
+    }
+
+    .poster-cup {
+      font-size 68px;
+      margin 22px 0 8px;
+    }
+
+    .poster-team {
+      font-size 30px;
+      font-weight 900;
+      color #f7d86a;
+      margin-bottom 6px;
+    }
+
+    .poster-desc {
+      color rgba(255,255,255,0.72);
+      font-size 13px;
+      margin-bottom 18px;
+    }
+
+    .qr {
+      width 92px;
+      height 92px;
+      background
+        linear-gradient(90deg, #111 10px, transparent 10px) 0 0  18px 18px,
+        linear-gradient(#111 10px, transparent 10px) 0 0  18px 18px,
+        #fff;
+      margin 0 auto 10px;
+      border 8px solid #fff;
+      border-radius 8px;
+    }
+
+    .poster-tip {
+      font-size 12px;
+      color rgba(255,255,255,0.58);
+    }
+
+    .close {
+      margin-top 14px;
+      width 100%;
+      height 42px;
+      border-radius 999px;
+      border none;
+      background rgba(255,255,255,0.12);
+      color #fff;
+      font-weight 800;
+    }
+
+    @media (max-width 480px) {
+      .title {
+        font-size 30px;
+      }
+
+      .bracket-wrap {
+        margin-left 0;
+        margin-right 0;
+      }
+
+      .bracket {
+        min-width 720px;
+      }
+    }
+  style
+head
+body
+  div class=page
+    header class=hero
+      div class=badge⚽ 2026 WORLD CUP ROADdiv
+      h1 class=title
+        世界杯冠军之路
+        span预测你的冠军归属span
+      h1
+      p class=subtitle点击球队进行操作，选择你心中的晋级路线p
+    header
+
+    section class=toolbar
+      div class=count
+        进入淘汰赛 strong id=selectedCount0strong 支
+      div
+      button class=btn id=hotBtn一键选热门button
+    section
+
+    p class=tip左右滑动查看完整对阵 · 点击每场比赛中的球队晋级p
+
+    main class=bracket-wrap
+      div class=bracket
+        section class=round id=leftR16
+          div class=round-title18 决赛div
+        section
+
+        section class=round id=leftQF
+          div class=round-title14 决赛div
+        section
+
+        section class=final-center
+          div class=trophy-card
+            div class=trophy🏆div
+            div class=champion-labelCHAMPIONSdiv
+            div class=champion-name id=championName待预测div
+          div
+
+          div class=final-match
+            div class=round-title决赛div
+            div class=match id=finalMatchdiv
+          div
+        section
+
+        section class=round id=rightQF
+          div class=round-title14 决赛div
+        section
+
+        section class=round id=rightR16
+          div class=round-title18 决赛div
+        section
+      div
+    main
+
+    section class=actions
+      button class=btn secondary id=resetBtn重置预测button
+      button class=btn secondary id=randomBtn随机预测button
+      button class=btn generate id=posterBtn生成我的冠军之路button
+    section
+
+    p class=footer-note
+      本页面为原创 H5 复刻示例，仅用于功能演示。球队名单与对阵可按真实赛程调整。
+    p
+  div
+
+  div class=modal id=modal
+    div class=poster
+      div class=poster-title
+        我的预测是这样的
+        span2026 世界杯冠军之路span
+      div
+      div class=poster-cup🏆div
+      div class=poster-team id=posterTeam待预测div
+      div class=poster-desc我心中的冠军已经诞生div
+      div class=qrdiv
+      div class=poster-tip长按二维码 · 预测你的冠军之路div
+      button class=close id=closeBtn关闭button
+    div
+  div
+
+  script
+    const flags = {
+      阿根廷 🇦🇷,
+      法国 🇫🇷,
+      巴西 🇧🇷,
+      英格兰 🏴,
+      西班牙 🇪🇸,
+      德国 🇩🇪,
+      葡萄牙 🇵🇹,
+      荷兰 🇳🇱,
+      意大利 🇮🇹,
+      比利时 🇧🇪,
+      克罗地亚 🇭🇷,
+      乌拉圭 🇺🇾,
+      日本 🇯🇵,
+      韩国 🇰🇷,
+      美国 🇺🇸,
+      墨西哥 🇲🇽
+    };
+
+    const initialMatches = [
+      [阿根廷, 日本],
+      [德国, 乌拉圭],
+      [法国, 韩国],
+      [葡萄牙, 墨西哥],
+
+      [巴西, 美国],
+      [西班牙, 克罗地亚],
+      [英格兰, 意大利],
+      [荷兰, 比利时]
+    ];
+
+    const state = {
+      r16 initialMatches.map(match = ({
+        teams match,
+        winner null
+      })),
+      qf Array.from({ length 4 }, () = ({
+        teams [null, null],
+        winner null
+      })),
+      sf Array.from({ length 2 }, () = ({
+        teams [null, null],
+        winner null
+      })),
+      final {
+        teams [null, null],
+        winner null
+      }
+    };
+
+    const hotPath = {
+      r16 [阿根廷, 德国, 法国, 葡萄牙, 巴西, 西班牙, 英格兰, 荷兰],
+      qf [阿根廷, 法国, 巴西, 英格兰],
+      sf [阿根廷, 巴西],
+      final 阿根廷
+    };
+
+    function createTeamEl(name, selected, onClick) {
+      const el = document.createElement(div);
+      el.className = team + (selected   selected  ) + (!name   empty  );
+
+      if (name) {
+        el.innerHTML = `
+          div class=team-name
+            span class=flag${flags[name]  ⚽}span
+            span${name}span
+          div
+          span class=seed晋级span
+        `;
+        el.addEventListener(click, onClick);
+      } else {
+        el.innerHTML = `
+          div class=team-name
+            span class=flagspan
+            span待定span
+          div
+        `;
+      }
+
+      return el;
+    }
+
+    function createMatchEl(match, round, index) {
+      const box = document.createElement(div);
+      box.className = match;
+
+      match.teams.forEach(team = {
+        box.appendChild(
+          createTeamEl(team, team && match.winner === team, () = {
+            selectWinner(round, index, team);
+          })
+        );
+      });
+
+      return box;
+    }
+
+    function selectWinner(round, index, team) {
+      if (!team) return;
+
+      if (round === r16) {
+        state.r16[index].winner = team;
+
+        const qfIndex = Math.floor(index  2);
+        const slot = index % 2;
+        state.qf[qfIndex].teams[slot] = team;
+        state.qf[qfIndex].winner = null;
+
+        clearAfter(qf, qfIndex);
+      }
+
+      if (round === qf) {
+        state.qf[index].winner = team;
+
+        const sfIndex = Math.floor(index  2);
+        const slot = index % 2;
+        state.sf[sfIndex].teams[slot] = team;
+        state.sf[sfIndex].winner = null;
+
+        clearAfter(sf, sfIndex);
+      }
+
+      if (round === sf) {
+        state.sf[index].winner = team;
+
+        state.final.teams[index] = team;
+        state.final.winner = null;
+      }
+
+      if (round === final) {
+        state.final.winner = team;
+      }
+
+      render();
+    }
+
+    function clearAfter(round, index) {
+      if (round === qf) {
+        const sfIndex = Math.floor(index  2);
+
+        state.sf[sfIndex].teams = [
+          state.qf[sfIndex  2].winner,
+          state.qf[sfIndex  2 + 1].winner
+        ];
+        state.sf[sfIndex].winner = null;
+
+        state.final.teams = [
+          state.sf[0].winner,
+          state.sf[1].winner
+        ];
+        state.final.winner = null;
+      }
+
+      if (round === sf) {
+        state.final.teams = [
+          state.sf[0].winner,
+          state.sf[1].winner
+        ];
+        state.final.winner = null;
+      }
+    }
+
+    function render() {
+      const leftR16 = document.getElementById(leftR16);
+      const rightR16 = document.getElementById(rightR16);
+      const leftQF = document.getElementById(leftQF);
+      const rightQF = document.getElementById(rightQF);
+      const finalMatch = document.getElementById(finalMatch);
+
+      leftR16.innerHTML = `div class=round-title18 决赛div`;
+      rightR16.innerHTML = `div class=round-title18 决赛div`;
+      leftQF.innerHTML = `div class=round-title半决赛入场div`;
+      rightQF.innerHTML = `div class=round-title半决赛入场div`;
+      finalMatch.innerHTML = ;
+
+      state.r16.slice(0, 4).forEach((match, i) = {
+        leftR16.appendChild(createMatchEl(match, r16, i));
+      });
+
+      state.r16.slice(4, 8).forEach((match, i) = {
+        rightR16.appendChild(createMatchEl(match, r16, i + 4));
+      });
+
+      state.qf.slice(0, 2).forEach((match, i) = {
+        leftQF.appendChild(createMatchEl(match, qf, i));
+      });
+
+      state.sf.slice(0, 1).forEach((match, i) = {
+        leftQF.appendChild(createMatchEl(match, sf, i));
+      });
+
+      state.qf.slice(2, 4).forEach((match, i) = {
+        rightQF.appendChild(createMatchEl(match, qf, i + 2));
+      });
+
+      state.sf.slice(1, 2).forEach((match, i) = {
+        rightQF.appendChild(createMatchEl(match, sf, i + 1));
+      });
+
+      finalMatch.appendChild(createMatchEl(state.final, final, 0));
+
+      const winnersCount =
+        state.r16.filter(m = m.winner).length +
+        state.qf.filter(m = m.winner).length +
+        state.sf.filter(m = m.winner).length +
+        (state.final.winner  1  0);
+
+      document.getElementById(selectedCount).textContent = winnersCount;
+      document.getElementById(championName).textContent = state.final.winner  待预测;
+      document.getElementById(posterTeam).textContent = state.final.winner  待预测;
+    }
+
+    function reset() {
+      state.r16.forEach((match, index) = {
+        match.teams = [...initialMatches[index]];
+        match.winner = null;
+      });
+
+      state.qf.forEach(match = {
+        match.teams = [null, null];
+        match.winner = null;
+      });
+
+      state.sf.forEach(match = {
+        match.teams = [null, null];
+        match.winner = null;
+      });
+
+      state.final.teams = [null, null];
+      state.final.winner = null;
+
+      render();
+    }
+
+    function chooseHot() {
+      reset();
+
+      hotPath.r16.forEach((team, index) = {
+        selectWinner(r16, index, team);
+      });
+
+      hotPath.qf.forEach((team, index) = {
+        selectWinner(qf, index, team);
+      });
+
+      hotPath.sf.forEach((team, index) = {
+        selectWinner(sf, index, team);
+      });
+
+      selectWinner(final, 0, hotPath.final);
+    }
+
+    function randomPick() {
+      reset();
+
+      state.r16.forEach((match, index) = {
+        const team = match.teams[Math.floor(Math.random()  2)];
+        selectWinner(r16, index, team);
+      });
+
+      state.qf.forEach((match, index) = {
+        const candidates = match.teams.filter(Boolean);
+        const team = candidates[Math.floor(Math.random()  candidates.length)];
+        selectWinner(qf, index, team);
+      });
+
+      state.sf.forEach((match, index) = {
+        const candidates = match.teams.filter(Boolean);
+        const team = candidates[Math.floor(Math.random()  candidates.length)];
+        selectWinner(sf, index, team);
+      });
+
+      const finalCandidates = state.final.teams.filter(Boolean);
+      const champion = finalCandidates[Math.floor(Math.random()  finalCandidates.length)];
+      selectWinner(final, 0, champion);
+    }
+
+    document.getElementById(hotBtn).addEventListener(click, chooseHot);
+    document.getElementById(resetBtn).addEventListener(click, reset);
+    document.getElementById(randomBtn).addEventListener(click, randomPick);
+
+    document.getElementById(posterBtn).addEventListener(click, () = {
+      document.getElementById(modal).classList.add(show);
+    });
+
+    document.getElementById(closeBtn).addEventListener(click, () = {
+      document.getElementById(modal).classList.remove(show);
+    });
+
+    document.getElementById(modal).addEventListener(click, e = {
+      if (e.target.id === modal) {
+        document.getElementById(modal).classList.remove(show);
+      }
+    });
+
+    render();
+  script
+body
+html
